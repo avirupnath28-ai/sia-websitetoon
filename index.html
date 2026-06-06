@@ -1,0 +1,584 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick ❤️ Sia | Forever Starts With Us</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800;900&family=Montserrat:wght@200;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Lenis CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.20/dist/lenis.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"></div>
+    <div id="custom-cursor-dot"></div>
+
+    <!-- Living Ambient Background -->
+    <div class="ambient-bg">
+        <canvas id="starfield-canvas"></canvas>
+        <div class="bg-radial-vignette"></div>
+        <div class="glow-orb glow-orb-top"></div>
+        <div class="glow-orb glow-orb-bottom"></div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-container">
+            <!-- Animated Heart Emblem -->
+            <div class="emblem-container">
+                <div class="pulse-ring"></div>
+                <svg class="heart-svg" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            
+            <h1 class="loader-title">Rick ❤️ Sia</h1>
+            <p class="loader-subtitle">Creating Digital Horizon...</p>
+            
+            <!-- Custom Progress -->
+            <div class="progress-track">
+                <div id="loading-bar"></div>
+            </div>
+            <span id="loading-percentage">0%</span>
+            
+            <!-- Loading Message Window -->
+            <div class="loading-status-window">
+                <p id="loading-status-text">Checking atmosphere coherence...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Player Controls -->
+    <div id="floating-music-player">
+        <audio id="audio-element" src="until-i-found-you.mp3" loop></audio>
+        <!-- Disc Art -->
+        <div id="music-disc">
+            <div class="disc-overlay"></div>
+            <div class="disc-center"></div>
+        </div>
+        <!-- Controls -->
+        <div class="music-info">
+            <span class="music-status">Playing</span>
+            <span class="music-title">Until I Found You</span>
+            <!-- Visualizer Bars -->
+            <div class="visualizer-container" id="visualizer-container">
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+                <div class="visualizer-bar"></div>
+            </div>
+        </div>
+        <button id="music-play-btn">
+            <i class="fa-solid fa-play" id="play-icon"></i>
+        </button>
+    </div>
+
+    <!-- Random Popup Engine Anchor -->
+    <div id="popup-container"></div>
+
+    <!-- MAIN PAGE CONTAINER -->
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- 1. HERO SECTION -->
+            <section id="hero" class="hero-section">
+                <div class="hero-glow-container">
+                    <div class="radial-glow-element"></div>
+                </div>
+
+                <div class="hero-container">
+                    
+                    <!-- Top Cinematic Badge -->
+                    <div class="badge animate-fade-in-down">
+                        <span class="badge-dot"></span>
+                        <span class="badge-text">Rick ❤️ Sia • Digital Space</span>
+                    </div>
+
+                    <!-- Side-by-Side Immersive Frames & Glowing Heart -->
+                    <div class="hero-frames-wrapper">
+                        <!-- Rick Frame -->
+                        <div class="hero-frame group-frame" data-depth="0.1">
+                            <div class="frame-overlay"></div>
+                            <img src="rick.jpg" alt="Rick" class="frame-image">
+                            <div class="frame-details">
+                                <span class="frame-tag">The Anchor</span>
+                                <h3 class="frame-name">Rick</h3>
+                            </div>
+                        </div>
+
+                        <!-- Center Heart Hub -->
+                        <div class="heart-hub">
+                            <div class="heart-hub-glow"></div>
+                            <svg id="giant-heart" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                            <!-- Ambient Glow Rings -->
+                            <div class="glow-ring glow-ring-1"></div>
+                            <div class="glow-ring glow-ring-2"></div>
+                        </div>
+
+                        <!-- Sia Frame -->
+                        <div class="hero-frame group-frame" data-depth="-0.1">
+                            <div class="frame-overlay"></div>
+                            <img src="sia1.jpg" alt="Sia" class="frame-image">
+                            <div class="frame-details">
+                                <span class="frame-tag">The Horizon</span>
+                                <h3 class="frame-name">Sia</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emotional Typography -->
+                    <div class="hero-typography">
+                        <h2 class="hero-title">
+                            Tui amar favorite part of every single day.
+                        </h2>
+                        <p class="hero-subtitle">
+                            Different city. Different sky. Kintu tui jokhn text korish — somehow shob thik lage. Weird? Haan. True? Also haan.
+                        </p>
+                        
+                        <!-- Magnetic Scroll Hint -->
+                        <a href="#storybook" class="scroll-hint">
+                            <span class="scroll-hint-text">Niche aish. Ekta golpo ache — tore niye. ⬇️</span>
+                            <div class="scroll-hint-mouse">
+                                <div class="scroll-hint-wheel"></div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 2. STORYBOOK EXPERIENCE -->
+            <section id="storybook" class="storybook-section">
+                <div class="storybook-ambient-glow"></div>
+                
+                <div class="storybook-wrapper">
+                    <!-- Heading -->
+                    <div class="section-header">
+                        <span class="section-tag">Cinematic Memoir</span>
+                        <h2 class="section-title">Our Chronicle</h2>
+                        <div class="section-divider"></div>
+                    </div>
+
+                    <!-- Interactive Storybook Component -->
+                    <div class="storybook-container">
+                        <!-- Aura Corner Accents -->
+                        <div class="storybook-corner-aura-left"></div>
+                        <div class="storybook-corner-aura-right"></div>
+                        
+                        <!-- Top Progress Header -->
+                        <div class="storybook-header">
+                            <span id="chapter-number">Chapter 1 / 5</span>
+                            <div class="storybook-progress-dots" id="storybook-progress-dots"></div>
+                        </div>
+
+                        <!-- Active Chapter Viewport (Animated Content) -->
+                        <div class="storybook-viewport" id="storybook-viewport">
+                            <div class="chapter-background-num" id="bg-chapter-num">01</div>
+                            <div class="chapter-content-box">
+                                <span class="chapter-subtitle" id="chapter-subtitle">Subtitle</span>
+                                <h3 class="chapter-title" id="chapter-title">Title</h3>
+                                <div class="chapter-content-text" id="chapter-content"></div>
+                            </div>
+                        </div>
+
+                        <!-- Animated Illustrations -->
+                        <div class="illustration-holder" id="illustration-holder"></div>
+
+                        <!-- Book Page Controls -->
+                        <div class="storybook-controls">
+                            <button id="book-prev-btn" class="btn-storybook-control">
+                                <i class="fa-solid fa-chevron-left"></i> Prev Chapter
+                            </button>
+                            <button id="book-next-btn" class="btn-storybook-control btn-primary">
+                                Next Chapter <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. PREMIUM PHOTO EXPERIENCE -->
+            <section id="gallery" class="gallery-section">
+                <div class="gallery-ambient-glow"></div>
+
+                <div class="gallery-wrapper">
+                    <!-- Heading -->
+                    <div class="section-header">
+                        <span class="section-tag">Visual Horizon</span>
+                        <h2 class="section-title">Memory Frame</h2>
+                        <div class="section-divider"></div>
+                    </div>
+
+                    <!-- Masonry / Polaroid Grid -->
+                    <div class="photo-grid" id="photo-grid">
+                        <!-- Photo 1 -->
+                        <div class="gallery-card" data-img="sia1.jpg" data-caption-idx="0">
+                            <div class="gallery-image-wrapper">
+                                <img src="sia1.jpg" alt="Sia Memory 1" class="gallery-image">
+                                <div class="gallery-hover-overlay">
+                                    <span class="gallery-hover-text">Click to view fullscreen</span>
+                                </div>
+                            </div>
+                            <p class="gallery-caption-text">Charta photo. Infinite feelings. Math kaje laage na ekhane.</p>
+                        </div>
+
+                        <!-- Photo 2 -->
+                        <div class="gallery-card gallery-card-offset" data-img="sia2.jpg" data-caption-idx="1">
+                            <div class="gallery-image-wrapper">
+                                <img src="sia2.jpg" alt="Sia Memory 2" class="gallery-image">
+                                <div class="gallery-hover-overlay">
+                                    <span class="gallery-hover-text">Click to view fullscreen</span>
+                                </div>
+                            </div>
+                            <p class="gallery-caption-text">Etuku-i ache amar kache — kintu etuku-i onek.</p>
+                        </div>
+
+                        <!-- Photo 3 -->
+                        <div class="gallery-card" data-img="sia3.jpg" data-caption-idx="2">
+                            <div class="gallery-image-wrapper">
+                                <img src="sia3.jpg" alt="Sia Memory 3" class="gallery-image">
+                                <div class="gallery-hover-overlay">
+                                    <span class="gallery-hover-text">Click to view fullscreen</span>
+                                </div>
+                            </div>
+                            <p class="gallery-caption-text">Tui janish na ei chobita ami kotobar dekhechi. High number. Embarrassing number.</p>
+                        </div>
+
+                        <!-- Photo 4 -->
+                        <div class="gallery-card gallery-card-neg-offset" data-img="sia4.jpg" data-caption-idx="3">
+                            <div class="gallery-image-wrapper">
+                                <img src="sia4.jpg" alt="Sia Memory 4" class="gallery-image">
+                                <div class="gallery-hover-overlay">
+                                    <span class="gallery-hover-text">Click to view fullscreen</span>
+                                </div>
+                            </div>
+                            <p class="gallery-caption-text">Screen er opash theke-o — tui amar.</p>
+                        </div>
+
+                        <!-- Photo 5 -->
+                        <div class="gallery-card gallery-portrait-card" data-img="sia1.jpg" data-caption-idx="13">
+                            <div class="gallery-image-wrapper portrait-wrapper">
+                                <img src="sia1.jpg" alt="sia1 Frame" class="gallery-image">
+                                <div class="gallery-hover-overlay">
+                                    <span class="gallery-hover-text">Click to view fullscreen</span>
+                                </div>
+                            </div>
+                            <p class="gallery-caption-text">Amar favourite photo. Amar favourite manush. Same answer.</p>
+                        </div>
+                    </div>
+
+                    <!-- Ambient Rotating Captions Ticker -->
+                    <div class="ticker-container">
+                        <span class="ticker-tag">Rotational Feelings ticker</span>
+                        <div class="ticker-viewport">
+                            <p id="ticker-caption">
+                                Tui hasle baki shob irrelevant hoye jay. Every time.
+                            </p>
+                        </div>
+                        <!-- Manual Ticker Controls -->
+                        <div class="ticker-controls">
+                            <button id="ticker-prev" class="btn-ticker">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                            <button id="ticker-next" class="btn-ticker">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lightbox Viewer -->
+            <div id="lightbox" class="lightbox-hidden">
+                <button id="lightbox-close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="lightbox-content">
+                    <img id="lightbox-img" src="sia1.jpg" alt="Lightbox Image">
+                </div>
+                <p id="lightbox-caption"></p>
+            </div>
+
+            <!-- 4. WHY YOU ARE DIFFERENT & THINGS I NEVER SAY -->
+            <section id="constellations" class="constellations-section">
+                <div class="constellations-ambient-glow"></div>
+
+                <div class="constellations-wrapper">
+                    <!-- Heading -->
+                    <div class="section-header">
+                        <span class="section-tag">Unveiling Complexity</span>
+                        <h2 class="section-title">Why Tui Rare</h2>
+                        <div class="section-divider"></div>
+                    </div>
+
+                    <div class="constellations-grid">
+                        <!-- Left Panel: Reasons Interactive System -->
+                        <div class="reasons-panel">
+                            <div class="reasons-panel-header">
+                                <i class="fa-solid fa-sparkles"></i>
+                                <h3>Tui Je Karone Alada (15 Reasons)</h3>
+                            </div>
+                            
+                            <!-- Active Reason Box -->
+                            <div class="reason-active-box">
+                                <div class="reason-background-num" id="reason-num">#1</div>
+                                <p id="reason-text">
+                                    Tui actually shunish. Shudhu reply korish na — tui process korish ki bolchi. Tarpor respond korish. Sheta shobai kore na. Seriously kore na.
+                                </p>
+                            </div>
+
+                            <!-- Star Node Grid Selector -->
+                            <div class="reason-node-selector">
+                                <span class="selector-tag">Click Node to explore reasons:</span>
+                                <div class="reasons-node-container" id="reasons-node-container"></div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: things I never say enough -->
+                        <div class="never-say-panel">
+                            <div class="never-say-header">
+                                <i class="fa-solid fa-feather-pointed"></i>
+                                <h3>Never Say Enough</h3>
+                            </div>
+                            <span class="selector-tag">Swipe or cycle cards below:</span>
+                            
+                            <div class="never-say-card" id="never-say-box">
+                                <span class="never-say-card-num" id="never-say-num">CARD 01</span>
+                                <p class="never-say-card-text" id="never-say-text">
+                                    Tui shudhu exist kore amar din better kore dish — kono effort chhara.
+                                </p>
+                            </div>
+
+                            <div class="never-say-footer">
+                                <span id="never-say-counter">1 / 15</span>
+                                <div class="never-say-controls">
+                                    <button id="never-say-prev" class="btn-never-say">
+                                        <i class="fa-solid fa-chevron-left"></i>
+                                    </button>
+                                    <button id="never-say-next" class="btn-never-say">
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                end of controls -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. RANDOM REMINDERS & BUCKET LIST -->
+            <section id="reminders" class="reminders-section">
+                <div class="reminders-ambient-glow"></div>
+                
+                <div class="reminders-wrapper">
+                    <!-- Heading -->
+                    <div class="section-header">
+                        <span class="section-tag">Unfolding Reality</span>
+                        <h2 class="section-title">Echoes & Dreams</h2>
+                        <div class="section-divider"></div>
+                    </div>
+
+                    <div class="reminders-grid">
+                        <!-- Left Panel: Reminders of You -->
+                        <div class="reminders-column">
+                            <div class="column-header">
+                                <i class="fa-solid fa-snowflake"></i>
+                                <h3>Random Reminders (20)</h3>
+                            </div>
+                            <div class="scroll-panel custom-scrollbar" id="reminders-container"></div>
+                        </div>
+
+                        <!-- Right Panel: Future Bucket List -->
+                        <div class="bucket-column">
+                            <div class="column-header">
+                                <i class="fa-solid fa-compass"></i>
+                                <h3>Future Bucket List (25)</h3>
+                            </div>
+                            <div class="scroll-panel custom-scrollbar" id="bucket-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. UNIVERSE STATISTICS -->
+            <section id="statistics" class="statistics-section">
+                <div class="statistics-wrapper">
+                    <!-- Heading -->
+                    <div class="section-header">
+                        <span class="section-tag">Dimensional Metrics</span>
+                        <h2 class="section-title">Universe Metrics</h2>
+                        <div class="section-divider"></div>
+                    </div>
+
+                    <!-- Statistics Dashboard Grid -->
+                    <div class="stats-grid" id="stats-grid"></div>
+                </div>
+            </section>
+
+            <!-- 7. COSTELLATION OF HIDDEN EASTER EGGS -->
+            <section id="easter-eggs" class="easter-eggs-section">
+                <div class="easter-eggs-wrapper">
+                    <span class="section-tag">Uncharted Secrets</span>
+                    <h2 class="section-title">Easter Eggs</h2>
+                    <p class="section-description">
+                        We have scattered 20 glowing constellations below. Touch them to reveal hidden fragments...
+                    </p>
+                    <div class="section-divider"></div>
+
+                    <!-- Constellation Node Layout Map -->
+                    <div class="constellation-sky-container">
+                        <div class="nebula-ring nebula-ring-1"></div>
+                        <div class="nebula-ring nebula-ring-2"></div>
+
+                        <!-- Nodes Space Container -->
+                        <div id="constellation-sky"></div>
+                    </div>
+                    
+                    <!-- Decrypted Message Modal Hook -->
+                    <div id="egg-modal" class="modal-hidden">
+                        <div class="modal-card">
+                            <span class="modal-tag">Fragment Decrypted</span>
+                            <div class="modal-icon">
+                                <i class="fa-solid fa-key"></i>
+                            </div>
+                            <p id="egg-message-text">Hidden text goes here...</p>
+                            <button id="close-egg-btn">Dismiss</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. THE LOVE LETTER EXPERIENCE (EMOTIONAL CENTERPIECE) -->
+            <section id="envelope-section" class="envelope-section">
+                <div class="envelope-ambient-glow"></div>
+
+                <div class="envelope-wrapper-container">
+                    <!-- Heading -->
+                    <div class="section-header">
+                        <span class="section-tag">The Heart's Terminal</span>
+                        <h2 class="section-title">The Letter</h2>
+                        <div class="section-divider"></div>
+                    </div>
+
+                    <!-- Envelope Outer Wrapper -->
+                    <div id="envelope-wrapper">
+                        <!-- Gold Ambient Pulse -->
+                        <div class="envelope-gold-glow"></div>
+
+                        <!-- Envelope Structure -->
+                        <div id="envelope">
+                            <div class="envelope-top-row">
+                                <div class="envelope-sender-details">
+                                    <p>Rick • Sia</p>
+                                    <p class="sender-coordinate">COORDINATE: LDR</p>
+                                </div>
+                                <div class="envelope-stamp">
+                                    <i class="fa-solid fa-stamp"></i>
+                                </div>
+                            </div>
+
+                            <!-- Centered Interactive Seal -->
+                            <div class="envelope-seal-container">
+                                <div id="letter-seal">
+                                    <i class="fa-solid fa-heart"></i>
+                                </div>
+                                <span class="seal-instructions">Click Seal to Open</span>
+                            </div>
+
+                            <!-- Bottom Address Badge -->
+                            <div class="envelope-bottom-row">
+                                <span class="delivery-badge">Confidential Delivery</span>
+                                <span class="delivery-recipient">For Sia’s eyes only.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Letter Unfolding Reader Panel (Initially Hidden) -->
+                    <div id="letter-drawer">
+                        <!-- Top header of paper -->
+                        <div class="letter-drawer-header">
+                            <span>SIA_CINEMATIC_LETTER.TXT</span>
+                            <span id="read-progress">Reading Letter...</span>
+                        </div>
+                        
+                        <!-- Paper Body content -->
+                        <div class="letter-body-content custom-scrollbar" id="letter-body"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 9. FINAL SCENE (MOVIE ENDING) -->
+            <section id="final" class="final-section">
+                <!-- Deep Cosmic space backdrop layers -->
+                <div class="final-backdrop-glow"></div>
+
+                <!-- Top Element -->
+                <div class="final-top-marker">
+                    <span class="marker-tag">THE CONCLUDING SHOT</span>
+                    <div class="marker-line"></div>
+                </div>
+
+                <!-- Mid-Level Dynamic Silhouette and Crescent Moon -->
+                <div class="final-mid-content">
+                    <!-- Glowing Giant Moon Overlay -->
+                    <div class="moon-container">
+                        <div class="moon-glow"></div>
+                        <!-- Crescent Moon -->
+                        <svg class="moon-svg" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 3c.132 0 .263 0 .393.007a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3zm0-2C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11a9 9 0 0 0-11-10z"/>
+                        </svg>
+                        
+                        <!-- Mini Couple Silhouette Mockup -->
+                        <div class="silhouette-couple">
+                            <!-- Sitting couple path overlay representation -->
+                            <svg class="couple-svg" viewBox="0 0 100 60" fill="currentColor">
+                                <path d="M45,55 C45,50 48,45 50,42 C52,45 55,50 55,55 Z" />
+                                <path d="M38,55 C38,48 42,44 44,40 C46,44 50,48 50,55 Z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Rotational Closing Quotes -->
+                    <div class="final-quotes-viewport">
+                        <h2 id="final-quotes-box">
+                            "Tui amar plan e chhilish na. Kintu tui-i best part hoye geli."
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Footer Terminal elements -->
+                <div class="final-footer">
+                    <h1 class="footer-title">Rick ❤️ Sia</h1>
+                    <p class="footer-subtitle">Forever Starts With Us</p>
+                    
+                    <div class="footer-meta">
+                        <span>LDR Connection</span>
+                        <span>•</span>
+                        <span>Designed Intimately</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- GSAP Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Smooth Scroll Lenis -->
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <!-- Core Application Controller -->
+    <script src="script.js"></script>
+</body>
+</html>
